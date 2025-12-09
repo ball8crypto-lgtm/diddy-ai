@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Diddy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .empty-space {
+            flex-grow: 1;
+        }
+        
+        .chat-section {
+            border-top: 1px solid #fff;
+            padding: 20px;
+        }
+
+        .ascii-image img {
+            width: 100%;
+            display: block;
+            margin-bottom: 10px;
+            image-rendering: pixelated;
+        }
+        
+        .chat-display {
+            height: 120px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        
+        .chat-message {
+            margin-bottom: 10px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .input-box {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            padding: 10px;
+            width: 100%;
+            resize: none;
+            outline: none;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+        
+        .input-box:focus {
+            border-color: #ffffff;
+        }
+        
+        .submit-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #222222;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- pushes content to bottom -->
+        <div class="empty-space"></div>
+
+        <!-- ASCII IMAGE DIRECTLY ABOVE WHITE LINE -->
+        <div class="ascii-image">
+            <img src="diddy-ascii.png" alt="ASCII Art">
+        </div>
+
+        <!-- CHAT SECTION -->
+        <div class="chat-section">
+            <div class="chat-display" id="chatDisplay"></div>
+            
+            <div class="title">ASK AI DIDDY</div>
+
+            <textarea 
+                class="input-box" 
+                id="userInput" 
+                placeholder="Type your question..."
+                rows="2"
+            ></textarea>
+
+            <button class="submit-btn" id="submitBtn">SUBMIT</button>
+        </div>
+
+    </div>
+
+    <script>
+        const userInput = document.getElementById('userInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const chatDisplay = document.getElementById('chatDisplay');
+        
+        const initialMessage = `AI DIDDY: Ask me anything.
+I'm ready.`;
+        
+        const initialMsgDiv = document.createElement('div');
+        initialMsgDiv.className = 'chat-message';
+        initialMsgDiv.textContent = initialMessage;
+        chatDisplay.appendChild(initialMsgDiv);
+        
+        const diddyResponses = [
+`AI DIDDY: That's a solid question.
+The answer: keep it simple.`,
+
+`AI DIDDY: My analysis says:
+innovate, don't imitate.`,
+
+`AI DIDDY: According to my circuits:
+focus on vision.`,
+
+`AI DIDDY: The algorithm says:
+create waves, not ripples.`,
+
+`AI DIDDY: Simple answer:
+authenticity matters most.`,
+
+`AI DIDDY: My verdict:
+timing is everything.`
+        ];
+        
+        function addMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            messageDiv.textContent = message;
+            chatDisplay.appendChild(messageDiv);
+            chatDisplay.scrollTop = chatDisplay.scrollHeight;
+        }
+        
+        function handleSubmit() {
+            const question = userInput.value.trim();
+            if (question === '') return;
+
+            addMessage(`> ${question}`);
+            userInput.value = '';
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * diddyResponses.length);
+                const response = diddyResponses[randomIndex];
+                addMessage(response);
+            }, 300);
+        }
+        
+        submitBtn.addEventListener('click', handleSubmit);
+        
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit();
+            }
+        });
+        
+        window.addEventListener('load', () => {
+            userInput.focus();
+        });
+    </script>
+
+</body>
+</html>
